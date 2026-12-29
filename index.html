@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATELIER VANE | Architecture &amp; Interior Design • Chelsea, London</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Noto+Sans+Georgian:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f7f5f0;
+      color: #181818;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ნავიგაცია */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 7%;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2ddd3;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      color: #181818;
+      text-transform: uppercase;
+    }
+    .brand span {
+      font-size: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #78736a;
+      margin-left: 10px;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #181818;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 400;
+      transition: opacity 0.25s ease;
+    }
+    nav a:hover {
+      opacity: 0.55;
+    }
+    .lang-switch {
+      display: flex;
+      border: 1px solid #c9c3b8;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #78736a;
+      padding: 5px 11px;
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: #181818;
+      color: #f7f5f0;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 7%;
+    }
+
+    /* მთავარი სექცია */
+    .hero {
+      padding: 90px 0 85px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #78736a;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      line-height: 1.12;
+      font-weight: 400;
+      color: #181818;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: #5c564d;
+    }
+    .hero p {
+      font-size: 16px;
+      color: #524e48;
+      max-width: 500px;
+      margin-bottom: 38px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #181818;
+      color: #f7f5f0;
+      border: 1px solid #181818;
+      padding: 14px 32px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: #181818;
+    }
+    .btn-secondary {
+      background: transparent;
+      color: #181818;
+      border: 1px solid #b5afa4;
+      padding: 14px 28px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      border-color: #181818;
+    }
+
+    /* მინიმალისტური არქიტექტურული ნახაზი */
+    .arch-blueprint {
+      background: #efece4;
+      border: 1px solid #dcd6ca;
+      padding: 36px;
+      position: relative;
+    }
+    .blueprint-caption {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #78736a;
+      margin-top: 16px;
+      border-top: 1px solid #dcd6ca;
+      padding-top: 12px;
+    }
+
+    section {
+      padding: 90px 0;
+      border-top: 1px solid #e2ddd3;
+    }
+    .sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    /* შერჩეული პროექტები */
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid #d5cfc3;
+      color: #524e48;
+      padding: 8px 18px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: #181818;
+      color: #f7f5f0;
+      border-color: #181818;
+    }
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 36px;
+    }
+    .work-card {
+      background: #fbfaf7;
+      border: 1px solid #e2ddd3;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+    .work-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(24, 24, 24, 0.06);
+    }
+    .work-art {
+      height: 230px;
+      background: #ede9df;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #e2ddd3;
+      padding: 24px;
+    }
+    .work-body {
+      padding: 28px;
+    }
+    .work-meta {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #78736a;
+      margin-bottom: 8px;
+    }
+    .work-body h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .work-body p {
+      font-size: 14px;
+      color: #5c574f;
+      margin-bottom: 18px;
+    }
+    .work-link {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #181818;
+      font-weight: 500;
+      border-bottom: 1px solid #181818;
+      padding-bottom: 3px;
+      display: inline-block;
+    }
+
+    /* ინტერაქციული ბიუჯეტისა და ფართობის კალკულატორი */
+    .estimator-wrap {
+      background: #efece4;
+      border: 1px solid #dcd6ca;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .control-group {
+      margin-bottom: 26px;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #4a463f;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #181818;
+      cursor: pointer;
+    }
+    .scope-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .scope-btn {
+      background: #f7f5f0;
+      border: 1px solid #cbc4b8;
+      padding: 12px 10px;
+      font-size: 12px;
+      color: #181818;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .scope-btn.active {
+      background: #181818;
+      color: #f7f5f0;
+      border-color: #181818;
+    }
+    .estimate-summary {
+      background: #fbfaf7;
+      border: 1px solid #dcd6ca;
+      padding: 36px;
+    }
+    .est-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 500;
+      color: #181818;
+      margin: 10px 0 18px;
+      line-height: 1.1;
+    }
+    .est-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #5c574f;
+      padding: 10px 0;
+      border-top: 1px solid #ebe6dc;
+    }
+
+    /* კონსულტაციის ჩანიშვნა */
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 54px;
+      align-items: start;
+    }
+    .studio-details p {
+      font-size: 15px;
+      color: #524e48;
+      margin-bottom: 22px;
+    }
+    .detail-item {
+      padding: 14px 0;
+      border-top: 1px solid #e2ddd3;
+      font-size: 14px;
+    }
+    .detail-item strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #78736a;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .consult-form {
+      background: #fbfaf7;
+      border: 1px solid #e2ddd3;
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .consult-form input, .consult-form select, .consult-form textarea {
+      width: 100%;
+      padding: 13px 15px;
+      background: #f7f5f0;
+      border: 1px solid #d5cfc3;
+      color: #181818;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .consult-form input:focus, .consult-form select:focus, .consult-form textarea:focus {
+      border-color: #181818;
+    }
+    .form-feedback {
+      font-size: 13px;
+      color: #181818;
+      min-height: 20px;
+    }
+
+    /* პროექტის დეტალების მოდალური ფანჯარა */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 24, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: #f7f5f0;
+      border: 1px solid #181818;
+      max-width: 560px;
+      width: 100%;
+      padding: 40px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      background: none;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: #181818;
+    }
+
+    footer {
+      padding: 42px 7%;
+      border-top: 1px solid #e2ddd3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #78736a;
+    }
+
+    @media (max-width: 920px) {
+      .hero, .estimator-wrap, .consult-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: 42px; }
+      .scope-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">ATELIER VANE <span>CHELSEA • LONDON</span></div>
+    <div class="nav-right">
+      <nav>
+        <a href="#works" id="nav-works">Selected Works</a>
+        <a href="#estimator" id="nav-est">Fee Estimator</a>
+        <a href="#consult" id="nav-con">Consultation</a>
+      </nav>
+      <div class="lang-switch">
+        <button class="lang-btn active" id="btn-en" onclick="setArchLang('en')">EN</button>
+        <button class="lang-btn" id="btn-ka" onclick="setArchLang('ka')">KA</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero" style="border-top:none;">
+      <div>
+        <div class="eyebrow" id="hero-eye">RIBA Chartered Architects • London SW3</div>
+        <h1 id="hero-title">Quiet Architecture <em>for Enduring Spaces</em></h1>
+        <p id="hero-desc">We craft serene residential townhouses, bespoke interiors, and tactile retail environments across Chelsea, Kensington, and Mayfair — defined by natural limestone, warm oak, and daylight.</p>
+        <div class="hero-actions">
+          <a href="#works" class="btn-primary" id="hero-btn1">View Monograph</a>
+          <a href="#estimator" class="btn-secondary" id="hero-btn2">Calculate Project Scope</a>
+        </div>
+      </div>
+
+      <!-- არქიტექტურული პროპორციებისა და გეგმარების SVG ნახაზი -->
+      <div class="arch-blueprint">
+        <svg viewBox="0 0 420 310" width="100%" fill="none">
+          <!-- გარე ჩარჩო და ღერძები -->
+          <rect x="20" y="20" width="380" height="270" stroke="#181818" stroke-width="1"/>
+          <line x1="20" y1="155" x2="400" y2="155" stroke="#b5afa4" stroke-width="0.7" stroke-dasharray="4 4"/>
+          <line x1="210" y1="20" x2="210" y2="290" stroke="#b5afa4" stroke-width="0.7" stroke-dasharray="4 4"/>
+
+          <!-- თაუნჰაუსის ფასადის გეომეტრია -->
+          <rect x="75" y="65" width="270" height="225" stroke="#181818" stroke-width="1.3" fill="#f7f5f0"/>
+          <!-- პანორამული ფანჯრები -->
+          <rect x="102" y="95" width="60" height="80" stroke="#181818" stroke-width="1"/>
+          <line x1="132" y1="95" x2="132" y2="175" stroke="#181818" stroke-width="0.7"/>
+          <rect x="180" y="95" width="60" height="80" stroke="#181818" stroke-width="1"/>
+          <line x1="210" y1="95" x2="210" y2="175" stroke="#181818" stroke-width="0.7"/>
+          <rect x="258" y="95" width="60" height="80" stroke="#181818" stroke-width="1"/>
+          <line x1="288" y1="95" x2="288" y2="175" stroke="#181818" stroke-width="0.7"/>
+
+          <!-- ქვედა სართულის არკა და შესასვლელი -->
+          <path d="M180 290 V225 A30 30 0 0 1 240 225 V290" stroke="#181818" stroke-width="1.2" fill="#ede9df"/>
+          <rect x="102" y="205" width="60" height="65" stroke="#181818" stroke-width="1"/>
+          <rect x="258" y="205" width="60" height="65" stroke="#181818" stroke-width="1"/>
+
+          <!-- ზომების აღნიშვნა -->
+          <line x1="75" y1="48" x2="345" y2="48" stroke="#78736a" stroke-width="0.8"/>
+          <text x="210" y="42" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" fill="#78736a" letter-spacing="2">ELEVATION 01 — 14.80M</text>
+        </svg>
+        <div class="blueprint-caption">
+          <span>Cadogan Square Residence</span>
+          <span>Scale 1:50 • London SW1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- შერჩეული პროექტები -->
+    <section id="works">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow" id="works-eye">Monograph 2024 — 2026</div>
+          <h2 class="sec-title" id="works-title">Selected Commissions</h2>
+        </div>
+        <div class="filter-tabs">
+          <button class="tab-btn active" onclick="filterWorks('all', this)" id="t-all">All</button>
+          <button class="tab-btn" onclick="filterWorks('townhouse', this)" id="t-tow">Townhouses</button>
+          <button class="tab-btn" onclick="filterWorks('interior', this)" id="t-int">Interiors</button>
+          <button class="tab-btn" onclick="filterWorks('retail', this)" id="t-ret">Gallery &amp; Retail</button>
+        </div>
+      </div>
+
+      <div class="works-grid" id="worksGrid"></div>
+    </section>
+
+    <!-- ინტერაქციული პროექტის ბიუჯეტის კალკულატორი -->
+    <section id="estimator">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow" id="est-eye">Transparent Advisory</div>
+          <h2 class="sec-title" id="est-title">Project Scope &amp; Fee Estimator</h2>
+        </div>
+      </div>
+
+      <div class="estimator-wrap">
+        <div>
+          <div class="control-group">
+            <div class="control-label">
+              <span id="lbl-area">Internal Floor Area</span>
+              <span id="areaValDisplay">140 sq m (1,507 sq ft)</span>
+            </div>
+            <input type="range" id="areaSlider" min="50" max="450" step="10" value="140" oninput="calculateEstimate()">
+          </div>
+
+          <div class="control-group">
+            <div class="control-label">
+              <span id="lbl-scope">Architectural Service Tier</span>
+            </div>
+            <div class="scope-options">
+              <button class="scope-btn" onclick="selectTier(180, 'Concept & Interior', 'კონცეფცია და ინტერიერი', '10 – 14 Weeks', this)" id="tier1">Interior Styling</button>
+              <button class="scope-btn active" onclick="selectTier(320, 'Full Architecture & Build', 'სრული არქიტექტურა', '5 – 8 Months', this)" id="tier2">Full Renovation</button>
+              <button class="scope-btn" onclick="selectTier(480, 'Bespoke Heritage Grade II', 'ისტორიული რეკონსტრუქცია', '9 – 14 Months', this)" id="tier3">Grade II Listed</button>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom:0;">
+            <div class="control-label">
+              <span id="lbl-finish">Material Specification</span>
+              <span id="finishValDisplay">Natural Limestone &amp; Oak</span>
+            </div>
+            <input type="range" id="finishSlider" min="1" max="3" step="1" value="2" oninput="calculateEstimate()">
+          </div>
+        </div>
+
+        <div class="estimate-summary">
+          <div class="eyebrow" style="margin-bottom:4px;" id="est-res-eye">Estimated Architectural &amp; Design Fee</div>
+          <div class="est-number" id="estFeeText">£44,800</div>
+          <div class="est-row">
+            <span id="row-tier-lbl">Selected Scope:</span>
+            <strong id="row-tier-val" style="font-weight:500;">Full Architecture &amp; Build</strong>
+          </div>
+          <div class="est-row">
+            <span id="row-time-lbl">Estimated Timeline:</span>
+            <strong id="row-time-val" style="font-weight:500;">5 – 8 Months</strong>
+          </div>
+          <div class="est-row" style="margin-bottom:22px;">
+            <span id="row-riba-lbl">RIBA Stages Included:</span>
+            <strong style="font-weight:500;">Stages 0 – 6</strong>
+          </div>
+          <a href="#consult" class="btn-primary" style="display:block; text-align:center;" id="est-cta">Request Formal Proposal</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- კონსულტაციის ჩანიშვნა -->
+    <section id="consult">
+      <div class="sec-header">
+        <div>
+          <div class="eyebrow" id="con-eye">Private Appointments</div>
+          <h2 class="sec-title" id="con-title">Begin a Conversation</h2>
+        </div>
+      </div>
+
+      <div class="consult-grid">
+        <div class="studio-details">
+          <p id="con-desc">We accept a limited number of residential and commercial commissions each year to ensure principal-led attention from initial feasibility to handover.</p>
+          <div class="detail-item">
+            <strong id="d-addr-lbl">Chelsea Studio</strong>
+            142 King's Road, Chelsea, London SW3 4UU
+          </div>
+          <div class="detail-item">
+            <strong id="d-tel-lbl">Direct Telephone</strong>
+            +44 (0) 20 7946 0419
+          </div>
+          <div class="detail-item">
+            <strong id="d-mail-lbl">New Commissions</strong>
+            studio@ateliervane.co.uk
+          </div>
+        </div>
+
+        <div class="consult-form">
+          <input type="text" id="clientName" placeholder="Your Full Name...">
+          <input type="email" id="clientEmail" placeholder="Email Address...">
+          <select id="projectLoc">
+            <option value="chelsea">Chelsea / Kensington / Knightsbridge</option>
+            <option value="mayfair">Mayfair / Marylebone / Belgravia</option>
+            <option value="notting">Notting Hill / Holland Park</option>
+            <option value="other">Other London / Surrey / Cotswolds</option>
+          </select>
+          <textarea id="projectBrief" rows="3" placeholder="Tell us about your property, timeline, and aspirations..."></textarea>
+          <button class="btn-primary" onclick="submitConsult()" id="subConsultBtn">Schedule Private Consultation</button>
+          <div class="form-feedback" id="consultFeedback"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- პროექტის დეტალების მოდალური ფანჯარა -->
+  <div class="modal-backdrop" id="workModal" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="eyebrow" id="m-loc"></div>
+      <h2 style="font-family:'Cormorant Garamond',serif; font-size:34px; font-weight:400; margin-bottom:14px;" id="m-title"></h2>
+      <p style="font-size:15px; color:#524e48; margin-bottom:20px;" id="m-desc"></p>
+      <div style="border-top:1px solid #dcd6ca; padding-top:14px; font-size:13px; color:#4a463f;" id="m-specs"></div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 ATELIER VANE LTD • REGISTERED IN ENGLAND &amp; WALES</span>
+    <span id="foot-right">RIBA CHARTERED PRACTICE • LONDON</span>
+  </footer>
+
+  <script>
+    let lang = 'en';
+    let currentFilter = 'all';
+    let ratePerSqm = 320;
+    let tierNameEn = 'Full Architecture & Build';
+    let tierNameKa = 'სრული არქიტექტურა';
+    let timelineTxt = '5 – 8 Months';
+
+    const projects = [
+      {
+        id: 1,
+        cat: 'townhouse',
+        loc: 'Chelsea SW3 • 320 sq m',
+        enT: 'The Limestone Townhouse',
+        kaT: 'კირქვის თაუნჰაუსი ჩელსიში',
+        enD: 'Complete structural reconfiguration of a four-storey Victorian terrace featuring cantilevered Portland stone stairs and a subterranean courtyard garden.',
+        kaD: 'ოთხსართულიანი ვიქტორიანული სახლის სრული რეკონსტრუქცია პორტლენდის ქვის კიბითა და შიდა ბაღით.',
+        specsEn: 'Materials: Portland Limestone, Smoked European Oak, Brushed Bronze • Completed 2025',
+        specsKa: 'მასალები: პორტლენდის კირქვა, შებოლილი ევროპული მუხა, ბრინჯაო • 2025',
+        svg: '<svg viewBox="0 0 220 140" width="180" fill="none"><rect x="35" y="15" width="150" height="110" stroke="#181818" stroke-width="1.2"/><line x1="35" y1="70" x2="185" y2="70" stroke="#181818" stroke-width="1"/><rect x="60" y="28" width="32" height="30" stroke="#181818" stroke-width="0.9"/><rect x="128" y="28" width="32" height="30" stroke="#181818" stroke-width="0.9"/><rect x="94" y="82" width="32" height="43" stroke="#181818" stroke-width="1"/></svg>'
+      },
+      {
+        id: 2,
+        cat: 'interior',
+        loc: 'Kensington W8 • 185 sq m',
+        enT: 'Vespera Penthouse',
+        kaT: 'პენტჰაუსი ვესპერა',
+        enD: 'Minimalist lateral apartment overlooking Kensington Gardens, defined by lime-washed plaster walls, bespoke joinery, and acoustic tranquillity.',
+        kaD: 'მინიმალისტური აპარტამენტი კენსინგტონის ბაღების ხედით, ბუნებრივი ბათქაშითა და ხელნაკეთი ავეჯით.',
+        specsEn: 'Materials: Marmorino Plaster, Travertine, Raw Linen • Completed 2026',
+        specsKa: 'მასალები: მარმორინოს ბათქაში, ტრავერტინი, სელი • 2026',
+        svg: '<svg viewBox="0 0 220 140" width="180" fill="none"><rect x="25" y="25" width="170" height="90" stroke="#181818" stroke-width="1.2"/><circle cx="110" cy="70" r="32" stroke="#181818" stroke-width="1"/><line x1="25" y1="70" x2="78" y2="70" stroke="#181818" stroke-width="0.9"/><line x1="142" y1="70" x2="195" y2="70" stroke="#181818" stroke-width="0.9"/></svg>'
+      },
+      {
+        id: 3,
+        cat: 'retail',
+        loc: 'Mayfair W1 • 110 sq m',
+        enT: 'Galerie Monolith',
+        kaT: 'გალერეა მონოლითი',
+        enD: 'Private collectible design gallery on Mount Street with monolithic basalt plinths and museum-grade circadian lighting.',
+        kaD: 'კერძო დიზაინის გალერეა მაუნთ სთრითზე მონოლითური ბაზალტის სადგამებითა და მუზეუმის განათებით.',
+        specsEn: 'Materials: Honed Basalt, Micro-cement, Architectural Glass • Completed 2025',
+        specsKa: 'მასალები: დამუშავებული ბაზალტი, მიკროცემენტი, მინა • 2025',
+        svg: '<svg viewBox="0 0 220 140" width="180" fill="none"><rect x="30" y="20" width="160" height="100" stroke="#181818" stroke-width="1.2"/><rect x="55" y="55" width="26" height="65" stroke="#181818" stroke-width="1"/><rect x="97" y="40" width="26" height="80" stroke="#181818" stroke-width="1"/><rect x="139" y="65" width="26" height="55" stroke="#181818" stroke-width="1"/></svg>'
+      }
+    ];
+
+    function renderWorks() {
+      const grid = document.getElementById('worksGrid');
+      const list = currentFilter === 'all' ? projects : projects.filter(p => p.cat === currentFilter);
+      grid.innerHTML = list.map(p => `
+        <div class="work-card" onclick="openWorkModal(${p.id})">
+          <div class="work-art">${p.svg}</div>
+          <div class="work-body">
+            <div class="work-meta">${p.loc}</div>
+            <h3>${lang === 'en' ? p.enT : p.kaT}</h3>
+            <p>${lang === 'en' ? p.enD : p.kaD}</p>
+            <span class="work-link">${lang === 'en' ? 'Examine Case Study' : 'პროექტის დეტალები'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterWorks(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWorks();
+    }
+
+    function openWorkModal(id) {
+      const p = projects.find(x => x.id === id);
+      document.getElementById('m-loc').innerText = p.loc;
+      document.getElementById('m-title').innerText = lang === 'en' ? p.enT : p.kaT;
+      document.getElementById('m-desc').innerText = lang === 'en' ? p.enD : p.kaD;
+      document.getElementById('m-specs').innerText = lang === 'en' ? p.specsEn : p.specsKa;
+      document.getElementById('workModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('workModal').classList.remove('open');
+    }
+
+    function selectTier(rate, enName, kaName, timeStr, btn) {
+      ratePerSqm = rate;
+      tierNameEn = enName;
+      tierNameKa = kaName;
+      timelineTxt = timeStr;
+      document.querySelectorAll('.scope-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      calculateEstimate();
+    }
+
+    function calculateEstimate() {
+      const sqm = parseInt(document.getElementById('areaSlider').value, 10);
+      const sqft = Math.round(sqm * 10.764);
+      const finishLvl = parseInt(document.getElementById('finishSlider').value, 10);
+
+      const multMap = { 1: 0.85, 2: 1.0, 3: 1.25 };
+      const finishNamesEn = { 1: 'Refined Minimalist', 2: 'Natural Limestone & Oak', 3: 'Museum-Grade Bespoke' };
+      const finishNamesKa = { 1: 'სადა მინიმალიზმი', 2: 'კირქვა და ევროპული მუხა', 3: 'ექსკლუზიური ქვა და ბრინჯაო' };
+
+      document.getElementById('areaValDisplay').innerText = `${sqm} sq m (${sqft.toLocaleString()} sq ft)`;
+      document.getElementById('finishValDisplay').innerText = lang === 'en' ? finishNamesEn[finishLvl] : finishNamesKa[finishLvl];
+
+      const totalFee = Math.round((sqm * ratePerSqm * multMap[finishLvl]) / 100) * 100;
+      document.getElementById('estFeeText').innerText = `£${totalFee.toLocaleString()}`;
+      document.getElementById('row-tier-val').innerText = lang === 'en' ? tierNameEn : tierNameKa;
+      document.getElementById('row-time-val').innerText = timelineTxt;
+    }
+
+    function submitConsult() {
+      const name = document.getElementById('clientName').value.trim();
+      const email = document.getElementById('clientEmail').value.trim();
+      const fb = document.getElementById('consultFeedback');
+      if (!name || !email) {
+        fb.innerText = lang === 'en' ? 'Please provide your name and email address.' : 'გთხოვთ მიუთითოთ სახელი და ელფოსტა.';
+        return;
+      }
+      fb.innerText = lang === 'en'
+        ? `Thank you, ${name}. Our Chelsea senior partner will respond within 24 hours.`
+        : `გმადლობთ, ${name}. ჩვენი ლონდონის სტუდიის პარტნიორი დაგიკავშირდებათ 24 საათში.`;
+    }
+
+    function setArchLang(l) {
+      lang = l;
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      document.getElementById('btn-ka').classList.toggle('active', l === 'ka');
+      document.getElementById('consultFeedback').innerText = '';
+
+      if (l === 'en') {
+        document.getElementById('nav-works').innerText = 'Selected Works';
+        document.getElementById('nav-est').innerText = 'Fee Estimator';
+        document.getElementById('nav-con').innerText = 'Consultation';
+        document.getElementById('hero-title').innerHTML = 'Quiet Architecture <em>for Enduring Spaces</em>';
+        document.getElementById('hero-desc').innerText = 'We craft serene residential townhouses, bespoke interiors, and tactile retail environments across Chelsea, Kensington, and Mayfair — defined by natural limestone, warm oak, and daylight.';
+        document.getElementById('hero-btn1').innerText = 'View Monograph';
+        document.getElementById('hero-btn2').innerText = 'Calculate Project Scope';
+        document.getElementById('works-title').innerText = 'Selected Commissions';
+        document.getElementById('t-all').innerText = 'All';
+        document.getElementById('t-tow').innerText = 'Townhouses';
+        document.getElementById('t-int').innerText = 'Interiors';
+        document.getElementById('t-ret').innerText = 'Gallery & Retail';
+        document.getElementById('est-title').innerText = 'Project Scope & Fee Estimator';
+        document.getElementById('lbl-area').innerText = 'Internal Floor Area';
+        document.getElementById('lbl-scope').innerText = 'Architectural Service Tier';
+        document.getElementById('tier1').innerText = 'Interior Styling';
+        document.getElementById('tier2').innerText = 'Full Renovation';
+        document.getElementById('tier3').innerText = 'Grade II Listed';
+        document.getElementById('lbl-finish').innerText = 'Material Specification';
+        document.getElementById('est-res-eye').innerText = 'Estimated Architectural & Design Fee';
+        document.getElementById('row-tier-lbl').innerText = 'Selected Scope:';
+        document.getElementById('row-time-lbl').innerText = 'Estimated Timeline:';
+        document.getElementById('est-cta').innerText = 'Request Formal Proposal';
+        document.getElementById('con-title').innerText = 'Begin a Conversation';
+        document.getElementById('con-desc').innerText = 'We accept a limited number of residential and commercial commissions each year to ensure principal-led attention from initial feasibility to handover.';
+        document.getElementById('clientName').placeholder = 'Your Full Name...';
+        document.getElementById('clientEmail').placeholder = 'Email Address...';
+        document.getElementById('projectBrief').placeholder = 'Tell us about your property, timeline, and aspirations...';
+        document.getElementById('subConsultBtn').innerText = 'Schedule Private Consultation';
+      } else {
+        document.getElementById('nav-works').innerText = 'პროექტები';
+        document.getElementById('nav-est').innerText = 'ბიუჯეტის კალკულატორი';
+        document.getElementById('nav-con').innerText = 'კონსულტაცია';
+        document.getElementById('hero-title').innerHTML = 'მშვიდი არქიტექტურა <em>მარადიული სივრცეებისთვის</em>';
+        document.getElementById('hero-desc').innerText = 'ვქმნით სადა საცხოვრებელ რეზიდენციებს, ინტერიერებსა და გალერეებს ჩელსის, კენსინგტონისა და მეიფერის უბნებში — ბუნებრივი კირქვის, მუხისა და სინათლის ჰარმონიით.';
+        document.getElementById('hero-btn1').innerText = 'პროექტების ნახვა';
+        document.getElementById('hero-btn2').innerText = 'ბიუჯეტის გამოთვლა';
+        document.getElementById('works-title').innerText = 'შერჩეული ნამუშევრები';
+        document.getElementById('t-all').innerText = 'ყველა';
+        document.getElementById('t-tow').innerText = 'თაუნჰაუსები';
+        document.getElementById('t-int').innerText = 'ინტერიერი';
+        document.getElementById('t-ret').innerText = 'გალერეა';
+        document.getElementById('est-title').innerText = 'პროექტის ბიუჯეტის კალკულატორი';
+        document.getElementById('lbl-area').innerText = 'შიდა ფართობი';
+        document.getElementById('lbl-scope').innerText = 'მომსახურების დონე';
+        document.getElementById('tier1').innerText = 'ინტერიერის დიზაინი';
+        document.getElementById('tier2').innerText = 'სრული რეკონსტრუქცია';
+        document.getElementById('tier3').innerText = 'ისტორიული ძეგლი';
+        document.getElementById('lbl-finish').innerText = 'მასალების კლასი';
+        document.getElementById('est-res-eye').innerText = 'სავარაუდო საპროექტო ღირებულება';
+        document.getElementById('row-tier-lbl').innerText = 'არჩეული პაკეტი:';
+        document.getElementById('row-time-lbl').innerText = 'სავარაუდო ვადა:';
+        document.getElementById('est-cta').innerText = 'შეთავაზების მოთხოვნა';
+        document.getElementById('con-title').innerText = 'დაგეგმეთ კონსულტაცია';
+        document.getElementById('con-desc').innerText = 'ყოველწლიურად ვიღებთ შეზღუდული რაოდენობის პროექტებს, რათა თითოეულ სივრცეს დაეთმოს მაქსიმალური ყურადღება კონცეფციიდან ჩაბარებამდე.';
+        document.getElementById('clientName').placeholder = 'სახელი და გვარი...';
+        document.getElementById('clientEmail').placeholder = 'ელფოსტა...';
+        document.getElementById('projectBrief').placeholder = 'მოგვიყევით ობიექტისა და თქვენი გეგმების შესახებ...';
+        document.getElementById('subConsultBtn').innerText = 'კონსულტაციის ჩანიშვნა';
+      }
+
+      renderWorks();
+      calculateEstimate();
+    }
+
+    renderWorks();
+    calculateEstimate();
+  </script>
+
+</body>
+</html>
